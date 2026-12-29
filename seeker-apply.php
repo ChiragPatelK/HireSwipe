@@ -1,2 +1,2 @@
 <?php
-require __DIR__ . '/seeker-jobs.php';
+require __DIR__ . '/app/seeker/apply.php';

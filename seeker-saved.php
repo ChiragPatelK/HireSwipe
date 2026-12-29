@@ -1,7 +1,2 @@
 <?php
-require_once __DIR__.'/includes/bootstrap.php';$u=tp_require_seeker();$pdo=tp_db();
-$q=$pdo->prepare('SELECT j.* FROM saved_jobs s JOIN jobs j ON j.id=s.job_id WHERE s.seeker_id=? ORDER BY s.created_at DESC');$q->execute([$u['id']]);$rows=$q->fetchAll();
-$page_title='Saved Jobs | HireSwipe';$extra_css=['assets/employer.css'];$nav_role='seeker';$active_page='jobs';require __DIR__.'/includes/head.php';
-?><body class="emp"><div class="app"><div class="topbar"><a href="seeker-jobs.php?tab=more" class="iconbtn"><?= tp_ic('back') ?></a><h1>Saved jobs</h1></div>
-<?php if(!$rows):?><p>No saved jobs yet. <a href="seeker-jobs.php?tab=more">Browse jobs</a></p><?php endif;?>
-<?php foreach($rows as $j): $isApp = tp_db_is_job_applied((int)$u['id'], (int)$j['id']); ?><div class="ecard"><h2><?= e($j['title']) ?></h2><p><?= e($j['company']) ?> · <?= e($j['location']) ?></p><p><?= e($j['status']) ?> · Deadline <?= e($j['deadline']) ?></p><form method="post" action="seeker-jobs.php" style="display:flex;gap:.5rem;align-items:center"><?= tp_csrf_field() ?><input type="hidden" name="job_id" value="<?= $j['id'] ?>"><button class="btn btn-ghost sm" name="apply_action" value="unsave">Remove</button><?php if($isApp):?><span class="status-pill shortlisted">Applied ✓</span><?php elseif($j['status']==='active'&&$j['deadline']>=date('Y-m-d')):?><button name="apply_action" value="apply_more" class="btn btn-primary sm">Apply</button><?php endif;?></form></div><?php endforeach;?></div><?php require __DIR__.'/includes/bnav.php';?></body></html>
+require __DIR__ . '/app/seeker/saved.php';
