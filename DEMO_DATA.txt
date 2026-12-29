@@ -1,0 +1,39 @@
+HIRESWIPE EXPANDED SAMPLE DATA
+All data is fictional; only for classroom/local use.
+All passwords: Password@123
+
+EMPLOYER LOGINS
+chirag@vertexlabs.in - VertexLabs (original demo)
+kavita@quantumpulse.example - QuantumPulse Systems
+siddharth@finbridge.example - FinBridge Analytics
+nisha@craftstudio.example - CraftStudio Digital
+
+JOB SEEKER LOGINS
+chirag.patel@example.com
+diya@example.com
+varun@example.com
+tanvi@example.com
+nikhil@example.com
+harsh@example.com - Harsh Vardhan
+simran@example.com - Simran Kaur
+pranav@example.com - Pranav Trivedi
+stanvi@example.com - Kritika Sen
+manav@example.com - Manav Rathod
+aditi@example.com - Aditi Bhatt
+jayesh@example.com - Jayesh Solanki
+palak@example.com - Palak Agarwal
+omkar@example.com - Omkar Shinde
+mehak@example.com - Mehak Bansal
+
+ADMIN LOGIN
+admin@hireswipe.local
+
+Demo OTP: 123456 (original sample accounts only).
+
+Try the flow: Chirag employer > Jobs > PHP Developer > View applicants;
+Harsh Vardhan has applied and has a sample resume. Chirag seeker has
+applications, saved jobs, invitations and interviews. Log in as any new
+employer to see their own job postings and applicants.
+
+The five sample PDF resumes belong to Chirag, Harsh, Simran, Kritika and Aditi.
+All meeting records are simulations; no actual meeting URL was fabricated.
