@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.log
+uploads/resumes/*.pdf
+!uploads/resumes/demo_resume_*.pdf
+!uploads/resumes/.htaccess
+uploads/logos/*
+!uploads/logos/.keep
+uploads/profiles/*
+!uploads/profiles/.keep
