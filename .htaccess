@@ -2,3 +2,45 @@ Options -Indexes
 <FilesMatch "^(README|CHANGELOG|TESTING).*">
 Require all denied
 </FilesMatch>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+RewriteRule ^$ app/auth/login.php [L]
+RewriteRule ^index\.php$ app/auth/login.php [L]
+RewriteRule ^signup\.php$ app/auth/signup.php [L]
+RewriteRule ^logout\.php$ app/auth/logout.php [L]
+RewriteRule ^forgot-password\.php$ app/auth/forgot-password.php [L]
+RewriteRule ^reset-password\.php$ app/auth/reset-password.php [L]
+RewriteRule ^onboarding\.php$ app/auth/onboarding.php [L]
+RewriteRule ^onboarding-employer\.php$ app/auth/onboarding-employer.php [L]
+RewriteRule ^onboarding-seeker\.php$ app/auth/onboarding-seeker.php [L]
+RewriteRule ^switch-role\.php$ app/auth/switch-role.php [L]
+
+RewriteRule ^employer-home\.php$ app/employer/home.php [L]
+RewriteRule ^employer-jobs\.php$ app/employer/jobs.php [L]
+RewriteRule ^employer-create-job\.php$ app/employer/create-job.php [L]
+RewriteRule ^employer-applicants\.php$ app/employer/applicants.php [L]
+RewriteRule ^employer-search\.php$ app/employer/search.php [L]
+RewriteRule ^employer-interviews\.php$ app/employer/interviews.php [L]
+RewriteRule ^employer-notifications\.php$ app/employer/notifications.php [L]
+RewriteRule ^employer-profile\.php$ app/employer/profile.php [L]
+RewriteRule ^employer-edit-profile\.php$ app/employer/edit-profile.php [L]
+RewriteRule ^employer-report\.php$ app/employer/report.php [L]
+RewriteRule ^employer-settings\.php$ app/employer/settings.php [L]
+
+RewriteRule ^seeker-home\.php$ app/seeker/home.php [L]
+RewriteRule ^seeker-jobs\.php$ app/seeker/jobs.php [L]
+RewriteRule ^seeker-apply\.php$ app/seeker/apply.php [L]
+RewriteRule ^seeker-saved\.php$ app/seeker/saved.php [L]
+RewriteRule ^seeker-interviews\.php$ app/seeker/interviews.php [L]
+RewriteRule ^seeker-notifications\.php$ app/seeker/notifications.php [L]
+RewriteRule ^seeker-profile\.php$ app/seeker/profile.php [L]
+RewriteRule ^seeker-edit-profile\.php$ app/seeker/edit-profile.php [L]
+RewriteRule ^seeker-settings\.php$ app/seeker/settings.php [L]
+RewriteRule ^resume-download\.php$ app/seeker/resume-download.php [L]
+
+RewriteRule ^admin-dashboard\.php$ app/admin/dashboard.php [L]
+RewriteRule ^home\.php$ app/shared/home.php [L]
+RewriteRule ^plans\.php$ app/shared/plans.php [L]
+</IfModule>

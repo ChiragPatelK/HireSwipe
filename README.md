@@ -93,10 +93,16 @@ HireSwipe/
 │   └── img/                # SVG avatars, company icons & notification badges
 ├── config/                 # PDO MySQL connection & environment configuration
 ├── database/               # SQL schema & fictional seed dataset (hireswipe.sql)
-├── docs/screenshots/       # UI screenshots for documentation
+├── docs/
+│   ├── screenshots/        # UI screenshots for documentation
+│   ├── DEMO_DATA.txt       # Full list of 20 demo accounts & sample resumes
+│   ├── README.txt          # XAMPP setup notes
+│   └── TESTING.txt         # Test plan & verification notes
 ├── includes/               # Bootstrap, validation, CSRF/security, icons, head & sidebar nav
 ├── uploads/                # Protected logos, profile photos & PDF resumes
-├── *.php                   # Clean root URL entrypoints routing to app/ modules
+├── .htaccess               # Apache URL rewrites to app/ modules
+├── index.php               # Root entrypoint
+├── router.php              # PHP built-in dev server router
 └── README.md
 ```
 
@@ -107,7 +113,7 @@ HireSwipe/
 1. Clone or copy this repository into `C:\xampp\htdocs\HireSwipe`.
 2. Start **Apache** and **MySQL** in the XAMPP Control Panel.
 3. Open `http://localhost/phpmyadmin` and import **`database/hireswipe.sql`** (creates `hireswipe_db` with 20 demo users and 21 jobs).
-4. Visit **`http://localhost/HireSwipe/`** (or run `php -S 127.0.0.1:8080` from the project root).
+4. Visit **`http://localhost/HireSwipe/`** (or run `php -S 127.0.0.1:8080 router.php` from the project root).
 
 ---
 
@@ -122,4 +128,4 @@ All demo accounts share the password: **`Password@123`**
 | **Admin** | `admin@hireswipe.local` | Platform Administrator |
 
 - **Local Demo Mobile OTP:** `123456` (loopback only)
-- Full list of 20 demo accounts and 5 sample PDF resumes: [`DEMO_DATA.txt`](DEMO_DATA.txt)
+- Full list of 20 demo accounts and 5 sample PDF resumes: [`docs/DEMO_DATA.txt`](docs/DEMO_DATA.txt)
