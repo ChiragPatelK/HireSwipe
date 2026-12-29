@@ -1,57 +1,125 @@
-# HireSwipe
+<div align="center">
 
-A swipe-style job matching platform connecting employers and job seekers, built with **Core PHP 8+**, **MySQL / MariaDB (PDO)**, and a custom **Playful Pop-Card UI**.
+<!-- Animated Typing Header -->
+<a href="https://github.com/ChiragPatelK/HireSwipe">
+  <img src="https://readme-typing-svg.demolab.com?font=Fredoka&weight=700&size=34&duration=2800&pause=900&color=EC4899&center=true&vCenter=true&width=720&height=65&lines=HireSwipe+%E2%80%94+Swipe-Style+Job+Matching;Connect+Top+Talent+with+Great+Teams;Built+with+Core+PHP+8+%26+MySQL" alt="HireSwipe Animated Banner" />
+</a>
+
+<p><strong>A swipe-style recruitment platform connecting employers and job seekers — featuring a custom Playful Pop-Card UI, single-account role switching, and automated interview scheduling.</strong></p>
+
+<p>
+  <img src="https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.1+" />
+  <img src="https://img.shields.io/badge/MySQL-MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL / MariaDB" />
+  <img src="https://img.shields.io/badge/UI-Playful_Pop--Card-38BDF8?style=for-the-badge" alt="Playful Pop-Card UI" />
+  <img src="https://img.shields.io/badge/XAMPP-Ready-FB7A24?style=for-the-badge&logo=xampp&logoColor=white" alt="XAMPP Ready" />
+</p>
+
+</div>
 
 ---
 
-## Features
+## UI Showcase
+
+| Sign In | Employer Discover |
+| :---: | :---: |
+| ![Sign In](docs/screenshots/1_signin.png) | ![Employer Discover](docs/screenshots/2_employer_home.png) |
+
+| Employer Job Posts | Job Seeker Discover |
+| :---: | :---: |
+| ![Employer Job Posts](docs/screenshots/3_employer_jobs.png) | ![Job Seeker Discover](docs/screenshots/4_seeker_home.png) |
+
+<details>
+<summary><strong>View Admin Dashboard Screenshot</strong></summary>
+
+<br />
+
+![Admin Dashboard](docs/screenshots/5_admin_dashboard.png)
+
+</details>
+
+---
+
+## How HireSwipe Works
+
+```mermaid
+flowchart LR
+    A[Sign Up / Sign In] --> B{Choose Workspace}
+    B -->|Employer| C[Onboarding Wizard + Logo]
+    B -->|Job Seeker| D[Onboarding Wizard + CV & Tickets]
+    C --> E[Swipe Candidate Cards]
+    D --> F[Swipe Job Cards]
+    E -->|Mutual Match / Invite Accepted| G[Auto-Scheduled Interview + Jitsi Link]
+    F -->|Mutual Match / Invite Accepted| G
+    C <-->|Switch Workspace| D
+```
+
+---
+
+## Key Features
 
 ### Employer Suite
-- **Candidate Discovery Deck:** Swipe right (Accept) or left (Reject) on candidate cards, with instant queue updates.
-- **Job Management:** Create, edit, close/reopen, and soft-delete job listings (`employer-jobs.php`, `employer-create-job.php`).
-- **Talent Search & Invitations:** Search candidates by keyword, filter by tabs (*People*, *Job*, *Invited*, *Applied*), and invite candidates to specific roles.
-- **Applicant Tracking & CSV Export:** Review applicants, update application statuses, download PDF resumes securely, and export applicant lists.
-- **Interview Scheduling:** Schedule interviews with automatic Jitsi Meet video-call links and track *Live*, *Past*, and *Future* rounds.
+- **Candidate Discovery Deck:** Swipe right (**Accept**) or left (**Reject**) on candidate cards with live queue updates.
+- **Job Management:** Post, edit, close/reopen, and soft-delete job listings.
+- **Talent Search & Invites:** Filter candidates across *People*, *Job*, *Invited*, and *Applied* tabs and send role-specific invitations.
+- **Applicant Tracking & CSV Export:** Update application statuses, securely download PDF resumes, and export applicant data.
+- **Interview Scheduling:** Manage *Live*, *Past*, and *Future* interviews with auto-generated Jitsi Meet links.
 
 ### Job Seeker Workspace
-- **Job Discovery Deck:** Swipe right (Interested) or left (Skip) on curated job cards.
-- **Apply & Invitations:** Manage employer invitations (*Accept* / *Decline*), track applied jobs, save roles (`seeker-saved.php`), and browse *More Jobs*.
-- **Profile & CV:** Step-by-step onboarding wizard with map pin picker, square avatar cropper, up to 5 work tickets/licences, and PDF CV upload.
+- **Job Discovery Deck:** Swipe right (**Interested**) or left (**Skip**) on tailored job cards.
+- **Apply & Invitations:** Accept or decline employer invitations, track applied roles, and bookmark jobs under **Saved Roles**.
+- **Profile & CV:** Step-by-step onboarding with map pin picker, square avatar cropper, up to 5 work tickets/licences, and PDF CV upload.
 
-### Shared & Admin
-- **Single-Account Role Switching:** Switch seamlessly between Employer and Job Seeker workspaces (`switch-role.php`).
-- **In-App Notifications & Preferences:** Role-specific notification feeds and persistent toggle settings.
-- **Subscription Plans:** 14-day free trial with Monthly, Quarterly, and Yearly plan selection (`plans.php`).
-- **Admin Dashboard:** Platform metrics and user activation/deactivation controls (`admin-dashboard.php`).
-
----
-
-## Tech Stack
-- **Backend:** PHP 8.1+ (PDO MySQL, `mbstring`, `fileinfo`)
-- **Database:** MySQL / MariaDB (`database/hireswipe.sql`)
-- **Frontend:** HTML5, CSS3 (Playful Pop-Card Design System with `Fredoka` & `Nunito`), Vanilla JavaScript
-- **Security:** Prepared statements, `password_hash()` / `password_verify()`, CSRF token validation, XSS output escaping, and authenticated resume downloads
+### Platform & Admin
+- **Single-Account Role Switching:** Toggle between Employer and Job Seeker workspaces without logging out.
+- **Notifications & Settings:** Role-scoped notification feeds and persistent preference toggles.
+- **Subscription Plans:** 14-day free trial with Monthly, Quarterly, and Yearly plan selection.
+- **Admin Dashboard:** Live platform metrics and user activation/deactivation controls.
 
 ---
 
-## Local Setup (XAMPP)
+## Project Structure
 
-1. Copy the project folder to `C:\xampp\htdocs\HireSwipe`.
+```text
+HireSwipe/
+├── app/
+│   ├── admin/              # Admin dashboard module
+│   ├── auth/               # Login, signup, password reset, onboarding, role switch
+│   ├── employer/           # Employer deck, jobs, applicants, search, interviews, settings
+│   ├── seeker/             # Seeker deck, apply, saved jobs, interviews, CV download
+│   └── shared/             # Shared home router & subscription plans
+├── assets/
+│   ├── css/                # Playful Pop-Card stylesheets (style.css, employer.css, home.css)
+│   ├── js/                 # Progressive swipe, wizard, map & settings scripts
+│   └── img/                # SVG avatars, company icons & notification badges
+├── config/                 # PDO MySQL connection & environment configuration
+├── database/               # SQL schema & fictional seed dataset (hireswipe.sql)
+├── docs/screenshots/       # UI screenshots for documentation
+├── includes/               # Bootstrap, validation, CSRF/security, icons, head & sidebar nav
+├── uploads/                # Protected logos, profile photos & PDF resumes
+├── *.php                   # Clean root URL entrypoints routing to app/ modules
+└── README.md
+```
+
+---
+
+## Quick Start (XAMPP)
+
+1. Clone or copy this repository into `C:\xampp\htdocs\HireSwipe`.
 2. Start **Apache** and **MySQL** in the XAMPP Control Panel.
-3. Open `http://localhost/phpmyadmin`, create/import **`database/hireswipe.sql`** (creates `hireswipe_db` with demo data).
-4. Open `http://localhost/HireSwipe/` (or run `php -S 127.0.0.1:8080` in the project root).
+3. Open `http://localhost/phpmyadmin` and import **`database/hireswipe.sql`** (creates `hireswipe_db` with 20 demo users and 21 jobs).
+4. Visit **`http://localhost/HireSwipe/`** (or run `php -S 127.0.0.1:8080` from the project root).
 
 ---
 
 ## Demo Logins
 
-All demo accounts use password: **`Password@123`**
+All demo accounts share the password: **`Password@123`**
 
-| Role | Email | Notes |
+| Role | Email | Details |
 | --- | --- | --- |
 | **Employer** | `chirag@vertexlabs.in` | Chirag Patel — *VertexLabs Pvt. Ltd.* |
 | **Job Seeker** | `chirag.patel@example.com` | Chirag Patel — Full-Stack Developer |
 | **Admin** | `admin@hireswipe.local` | Platform Administrator |
 
-- **Demo Mobile OTP:** `123456` (local loopback demo mode only)
-- See `DEMO_DATA.txt` for the full list of 20 demo users, 21 jobs, and sample resumes.
+- **Local Demo Mobile OTP:** `123456` (loopback only)
+- Full list of 20 demo accounts and 5 sample PDF resumes: [`DEMO_DATA.txt`](DEMO_DATA.txt)
