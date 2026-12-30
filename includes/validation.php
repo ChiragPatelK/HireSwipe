@@ -7,6 +7,14 @@ function tp_country_codes(): array {
     return ['+91', '+1', '+44', '+65', '+971'];
 }
 
+function tp_preset_avatars(): array {
+    $list = [];
+    for ($i = 1; $i <= 16; $i++) {
+        $list[] = 'assets/img/p' . $i . '.svg';
+    }
+    return $list;
+}
+
 function tp_industry_options(): array {
     return [
         'Consulting & Strategy',

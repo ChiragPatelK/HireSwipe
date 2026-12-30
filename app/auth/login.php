@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($phoneErr !== '') {
             $err = $phoneErr;
         } else {
-            $stmt = $pdo->prepare('SELECT id, full_name, role, onboarding_completed, is_active FROM users WHERE mobile = :mob AND country_code = :cc AND id BETWEEN 1 AND 6 LIMIT 1');
+            $stmt = $pdo->prepare('SELECT id, full_name, role, onboarding_completed, is_active FROM users WHERE mobile = :mob AND country_code = :cc LIMIT 1');
             $stmt->execute([':mob' => $ph, ':cc' => $cc]);
             $u = $stmt->fetch();
             if (!$u || (int)$u['is_active'] !== 1) {
@@ -146,6 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['tp_name'] = (string)$row['full_name'];
                 $_SESSION['tp_role'] = (string)($row['role'] ?? '');
                 $_SESSION['tp_onboarding_completed'] = (int)($row['onboarding_completed'] ?? 0);
+                $row['id'] = (int)$row['uid'];
                 tp_redirect_for_user($row);
             }
         }

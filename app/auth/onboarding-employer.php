@@ -85,8 +85,8 @@ require dirname(__DIR__, 2) . '/includes/head.php';
 <a class="brand" href="index.php"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>Hire<b>Swipe</b></a>
 <div class="nav-actions"><span class="avatar"><?= e($initials) ?></span><form method="post" action="logout.php" style="display:inline"><?= tp_csrf_field() ?><button type="submit" class="btn btn-ghost">Sign Out</button></form></div></div></header>
 <main>
-<div class="wrap" style="max-width:620px">
-  <div class="head"><span class="eyebrow" id="wlabel">Step 1 of 8</span><h1>Employer Setup</h1><div style="height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:.6rem"><div id="wbar" style="height:100%;width:12%;background:var(--brand);transition:width .25s"></div></div></div>
+<div class="wrap onb-wide" style="max-width:620px">
+  <div class="head"><span class="eyebrow" id="wlabel">Step 1 of 8</span><h1>Employer Setup</h1><div class="wprog" style="height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:.6rem"><div id="wbar" style="height:100%;width:12%;background:var(--brand);transition:width .25s"></div></div></div>
   <div class="card xl" style="max-width:none">
     <?php if($flash):?><div class="alert <?= e($flash['type']) ?>"><span><?= e($flash['msg']) ?></span></div><?php endif;?>
     <div id="werr" class="alert err" style="display:none"></div>
@@ -98,8 +98,7 @@ require dirname(__DIR__, 2) . '/includes/head.php';
         </div>
       </div>
 
-      <div class="wstep" hidden>
-        <div class="field"><label>Where is your company located? <span class="req">*</span></label>
+      <div class="wstep full-span" hidden>
           <input name="location" value="<?= e($ep['location']) ?>" placeholder="Address / City, e.g. Ahmedabad, Gujarat" data-req="1" data-msg="Enter a valid location.">
         </div>
         <div id="map-picker" style="height:220px;border-radius:12px;border:1px solid var(--line);margin-top:.5rem"></div>
@@ -141,7 +140,7 @@ require dirname(__DIR__, 2) . '/includes/head.php';
         </div>
       </div>
 
-      <div class="wstep" hidden>
+      <div class="wstep full-span" hidden>
         <div class="field"><label>Job detail <span class="req">*</span></label>
           <textarea name="job_details" rows="4" placeholder="Short description of what the company hires for…" data-req="1" data-msg="Enter job details."><?= e($ep['job_details']) ?></textarea>
         </div>
@@ -154,7 +153,7 @@ require dirname(__DIR__, 2) . '/includes/head.php';
         </div>
       </div>
 
-      <div style="display:flex;justify-content:space-between;gap:.75rem;margin-top:1.25rem">
+      <div class="wactions" style="display:flex;justify-content:space-between;gap:.75rem;margin-top:1.25rem">
         <button type="button" id="wprev" class="btn btn-ghost">Back</button>
         <button type="button" id="wnext" class="btn btn-primary">Next</button>
         <button type="submit" id="wfinish" class="btn btn-primary" style="display:none">Finish setup</button>
@@ -163,5 +162,5 @@ require dirname(__DIR__, 2) . '/includes/head.php';
   </div>
 </div>
 </main>
-<script src="assets/js/wizard.js"></script>
+<script src="assets/js/wizard.js?v=8"></script>
 </body></html>

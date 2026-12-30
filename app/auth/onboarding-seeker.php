@@ -35,8 +35,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     try {
+        $preset = trim((string)($_POST['preset_avatar'] ?? ''));
         $photo = tp_upload('profile_photo', 'profiles', $uid);
         if ($photo) $photo_path = $photo['path'];
+        elseif ($preset !== '' && in_array($preset, tp_preset_avatars(), true)) $photo_path = $preset;
         elseif (!$has_photo) { tp_flash_set('Upload your picture.', 'err'); tp_redirect('onboarding-seeker.php'); }
 
         $cv = tp_upload('resume', 'resumes', $uid);
@@ -125,8 +127,8 @@ require dirname(__DIR__, 2) . '/includes/head.php';
 <a class="brand" href="index.php"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>Hire<b>Swipe</b></a>
 <div class="nav-actions"><span class="avatar"><?= e($initials) ?></span><form method="post" action="logout.php" style="display:inline"><?= tp_csrf_field() ?><button type="submit" class="btn btn-ghost">Sign Out</button></form></div></div></header>
 <main>
-<div class="wrap" style="max-width:620px">
-  <div class="head"><span class="eyebrow" id="wlabel">Step 1 of 12</span><h1>Job Seeker Setup</h1><div style="height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:.6rem"><div id="wbar" style="height:100%;width:8%;background:var(--brand);transition:width .25s"></div></div></div>
+<div class="wrap onb-wide" style="max-width:620px">
+  <div class="head"><span class="eyebrow" id="wlabel">Step 1 of 12</span><h1>Job Seeker Setup</h1><div class="wprog" style="height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:.6rem"><div id="wbar" style="height:100%;width:8%;background:var(--brand);transition:width .25s"></div></div></div>
   <div class="card xl" style="max-width:none">
     <?php if($flash):?><div class="alert <?= e($flash['type']) ?>"><span><?= e($flash['msg']) ?></span></div><?php endif;?>
     <div id="werr" class="alert err" style="display:none"></div>
@@ -136,20 +138,21 @@ require dirname(__DIR__, 2) . '/includes/head.php';
 
       <div class="wstep" hidden><div class="field"><label>Your age <span class="req">*</span></label><input type="number" name="age" min="14" max="100" value="<?= e($sp['age']) ?>" placeholder="e.g. 24" data-req="1" data-msg="Enter a valid age."></div></div>
 
-      <div class="wstep" hidden>
-        <div class="field"><label>Your location <span class="req">*</span></label><input name="city" value="<?= e($sp['city']) ?>" placeholder="Address / City" data-req="1" data-msg="Enter a valid location."></div>
+      <div class="wstep full-span" hidden>
+        <div class="field"><label>Your location <span class="req">*</span></label><input name="city" value="<?= e($sp['city']) ?>" placeholder="City, State (or click map pin)" data-req="1" data-msg="Enter a valid location."></div>
         <div id="map-picker" style="height:220px;border-radius:12px;border:1px solid var(--line);margin-top:.5rem"></div>
         <small id="coords-text" class="hint" style="display:block;margin-top:.35rem"></small>
         <input type="hidden" id="lat-inp" name="latitude" value="<?= e($sp['latitude']) ?>">
         <input type="hidden" id="lng-inp" name="longitude" value="<?= e($sp['longitude']) ?>">
       </div>
 
-      <div class="wstep" hidden><div class="field"><label>Nationality <span class="req">*</span></label><input name="nationality" value="<?= e($sp['nationality']) ?>" data-req="1" data-msg="Enter a valid nationality."></div></div>
+      <div class="wstep" hidden><div class="field"><label>Nationality <span class="req">*</span></label><div class="nat-wrap" data-nat-picker><input name="nationality" value="<?= e($sp['nationality']) ?>" placeholder="Type nationality or country (e.g. India, UK, USA)" autocomplete="off" data-req="1" data-msg="Enter a valid nationality."><div class="nat-drop"></div></div></div></div>
 
       <div class="wstep" hidden><div class="field"><label>Highest qualification <span class="req">*</span></label><input name="qualification" value="<?= e($sp['qualification']) ?>" placeholder="e.g. B.Tech Computer Science" data-req="1" data-msg="Enter a valid qualification."></div></div>
 
-      <div class="wstep" hidden data-validate="tickets">
-        <label style="font-weight:700;display:block;margin-bottom:.5rem">Tickets (Licences / Certificates — up to 5, at least 1 required) <span class="req">*</span></label>
+      <div class="wstep full-span" hidden data-validate="tickets">
+        <label style="font-weight:700;display:block;margin-bottom:.25rem">Work Licences / Certificates (Tickets) <span class="req">*</span></label>
+        <small class="hint" style="display:block;margin-bottom:.6rem">Examples: Safety Card, Forklift Licence, First Aid. At least 1 required (up to 5, PDF optional).</small>
         <?php for ($i = 0; $i < 5; $i++): $tk = $sp['tickets'][$i] ?? null; ?>
           <div class="row" style="margin-bottom:.5rem">
             <input name="ticket_names[]" value="<?= e($tk['ticket_name'] ?? '') ?>" placeholder="Ticket <?= $i + 1 ?> (e.g. Safety Card)">
@@ -170,7 +173,7 @@ require dirname(__DIR__, 2) . '/includes/head.php';
         </select>
       </div></div>
 
-      <div class="wstep" hidden data-validate="industries">
+      <div class="wstep full-span" hidden data-validate="industries">
         <label style="font-weight:700;display:block;margin-bottom:.5rem">Industries you want to work in (select at least 1) <span class="req">*</span></label>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.45rem;max-height:260px;overflow:auto;padding:.4rem;border:1px solid var(--line);border-radius:10px">
           <?php foreach (tp_industry_options() as $ind): ?>
@@ -179,21 +182,28 @@ require dirname(__DIR__, 2) . '/includes/head.php';
         </div>
       </div>
 
-      <div class="wstep" hidden>
-        <div class="field"><label>Profile picture (JPG/PNG, cropped square, max 1 MB) <span class="req">*</span></label>
-          <input type="file" id="crop-photo-input" name="profile_photo" accept="image/png,image/jpeg" capture="user" data-req="1" data-has-saved="<?= $has_photo ? '1' : '0' ?>" data-msg="Upload your picture.">
+      <div class="wstep full-span" hidden>
+        <div class="field"><label>Profile picture or choose a cute avatar <span class="req">*</span></label>
+          <input type="file" id="crop-photo-input" name="profile_photo" accept="image/png,image/jpeg" capture="user" data-req="1" data-has-saved="<?= $has_photo ? '1' : '0' ?>" data-msg="Upload your picture or choose a cute avatar.">
+          <input type="hidden" id="preset-avatar-input" name="preset_avatar" value="">
           <img id="crop-photo-preview" src="<?= $has_photo ? e($sp['photo']) : '' ?>" alt="Preview" style="width:96px;height:96px;object-fit:cover;border-radius:12px;margin-top:.5rem;<?= $has_photo ? '' : 'display:none' ?>">
+          <span class="hint" style="display:block;margin-top:.5rem">Or pick a cute preset avatar:</span>
+          <div class="avatar-grid">
+            <?php foreach (tp_preset_avatars() as $av): ?>
+              <button type="button" class="av-choice<?= ($sp['photo'] ?? '') === $av ? ' on' : '' ?>" data-avatar="<?= e($av) ?>"><img src="<?= e($av) ?>" alt="Cute avatar"></button>
+            <?php endforeach; ?>
+          </div>
         </div>
       </div>
 
-      <div class="wstep" hidden>
+      <div class="wstep full-span" hidden>
         <div class="field"><label>Upload your CV (PDF only) <span class="req">*</span></label>
           <input type="file" id="cv-pdf-input" name="resume" accept="application/pdf" data-req="1" data-has-saved="<?= $has_cv ? '1' : '0' ?>" data-msg="Upload your CV.">
           <small id="cv-pdf-meta" class="hint" style="display:block;margin-top:.4rem"><?= $has_cv ? e($sp['cv_name'] . ' (' . $sp['resume_size'] . ')') : 'PDF up to 5 MB.' ?></small>
         </div>
       </div>
 
-      <div style="display:flex;justify-content:space-between;gap:.75rem;margin-top:1.25rem">
+      <div class="wactions" style="display:flex;justify-content:space-between;gap:.75rem;margin-top:1.25rem">
         <button type="button" id="wprev" class="btn btn-ghost">Back</button>
         <button type="button" id="wnext" class="btn btn-primary">Next</button>
         <button type="submit" id="wfinish" class="btn btn-primary" style="display:none">Finish setup</button>
@@ -202,5 +212,5 @@ require dirname(__DIR__, 2) . '/includes/head.php';
   </div>
 </div>
 </main>
-<script src="assets/js/wizard.js"></script>
+<script src="assets/js/wizard.js?v=8"></script>
 </body></html>

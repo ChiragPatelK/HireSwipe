@@ -330,3 +330,32 @@ select,
     font-size: 16px;
   }
 }
+
+/* ==========================================================================
+   Desktop Full-Form Onboarding (>= 768px) + Nationality & Cute Avatar Pickers
+   ========================================================================== */
+@media (min-width: 768px) {
+  body.onboarding-page .wrap.onb-wide { max-width: 1040px !important; }
+  body.onboarding-page [data-wizard] { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem 1.4rem; align-items: start; }
+  body.onboarding-page [data-wizard] .wstep { display: block !important; }
+  body.onboarding-page [data-wizard] .wstep.full-span { grid-column: 1 / -1; }
+  body.onboarding-page #wlabel,
+  body.onboarding-page .wprog,
+  body.onboarding-page #wprev,
+  body.onboarding-page #wnext { display: none !important; }
+  body.onboarding-page #wfinish { display: inline-flex !important; margin-left: auto; }
+  body.onboarding-page .wactions { grid-column: 1 / -1; justify-content: flex-end !important; }
+}
+
+.nat-wrap { position: relative; }
+.nat-drop { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: #fff; border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 0 4px 0 var(--ink); max-height: 210px; overflow-y: auto; z-index: 40; display: none; }
+.nat-drop.on { display: block; }
+.nat-opt { padding: .55rem .85rem; font-size: .9rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.nat-opt:hover { background: #fef3c7; }
+.nat-opt small { color: var(--muted); font-size: .76rem; }
+
+.avatar-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .5rem; margin-top: .65rem; }
+@media (max-width: 600px) { .avatar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.av-choice { border: 2.5px solid var(--ink); border-radius: 12px; padding: 2px; background: #fff; cursor: pointer; transition: transform .08s; }
+.av-choice img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px; display: block; }
+.av-choice.on { background: #38bdf8; box-shadow: 0 3px 0 var(--ink); transform: translateY(-2px); }

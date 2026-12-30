@@ -11,8 +11,8 @@ $extra_css  = $extra_css ?? [];
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
 <?php foreach ($extra_css as $css): ?>
-<link rel="stylesheet" href="<?= e($css) ?>?v=7">
+<link rel="stylesheet" href="<?= e($css) ?>?v=8">
 <?php endforeach; ?>
 </head>
