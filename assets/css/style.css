@@ -41,21 +41,23 @@ main{flex:1;width:100%}
 .head p{color:var(--muted);margin-top:.4rem;font-size:.95rem}
 .eyebrow{display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:.25rem .7rem;border-radius:99px;margin-bottom:.9rem;letter-spacing:.02em}
 
-/* Auth screens: playful pop-card canvas */
+/* Auth screens: 2-column desktop split + responsive mobile stack (Playful Pop-Card #9) */
 body.auth{display:block;background:#fef3c7}
-.auth-wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.25rem;gap:1.5rem;background:#fef3c7}
-.auth-side{color:var(--ink);text-align:center;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:.75rem}
-.auth-pill{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.35rem .9rem;border-radius:99px;background:#a7f3d0;color:var(--ink);border:2px solid var(--ink)}
-.auth-side h2{font-size:2.2rem;line-height:1.12;letter-spacing:-.02em;font-weight:700;color:var(--ink)}
-.auth-side p.lead{font-size:1rem;color:var(--text);font-weight:600;max-width:520px}
-.perks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem;margin-top:.25rem}
-.perks li{display:inline-flex;gap:.45rem;align-items:center;font-size:.82rem;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);padding:.35rem .75rem;border-radius:99px;box-shadow:0 3px 0 var(--ink)}
-.perks .tk{width:18px;height:18px;border-radius:50%;background:#38bdf8;color:var(--ink);display:grid;place-items:center;flex:none}
-.auth-main{width:100%;display:flex;align-items:center;justify-content:center}
-.auth-main .card{box-shadow:0 8px 0 var(--ink);border:3px solid var(--ink)}
-.auth-logo{display:flex;justify-content:center;margin-bottom:1.1rem}
-.auth-logo .brand{flex-direction:row;gap:.6rem;font-size:1.45rem}
-.auth-logo .logo{width:42px;height:42px;border-radius:12px}
+.auth-wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:100vh}
+.auth-side{background:#38bdf8;color:var(--ink);padding:3.5rem 4rem;display:flex;flex-direction:column;justify-content:center;gap:1.6rem;border-right:3px solid var(--ink);position:relative;overflow:hidden}
+.auth-side>*{position:relative;z-index:1}
+.auth-pill{align-self:flex-start;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.38rem .95rem;border-radius:99px;background:#a7f3d0;color:var(--ink);border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.auth-side h2{font-size:2.65rem;line-height:1.1;letter-spacing:-.025em;font-weight:700;max-width:480px;color:var(--ink)}
+.auth-side p.lead{font-size:1.05rem;color:#0f172a;font-weight:600;max-width:450px}
+.perks{list-style:none;display:grid;gap:.85rem;max-width:460px}
+.perks li{display:flex;gap:.8rem;align-items:center;font-size:.94rem;font-weight:700;color:var(--ink);background:#fff;border:2.5px solid var(--ink);padding:.7rem .95rem;border-radius:16px;box-shadow:0 4px 0 var(--ink)}
+.perks .tk{width:26px;height:26px;border-radius:8px;background:#a7f3d0;border:2px solid var(--ink);color:var(--ink);display:grid;place-items:center;flex:none}
+.auth-main{display:flex;align-items:center;justify-content:center;padding:2.5rem 2rem;background:#fef3c7}
+.auth-main .card{box-shadow:0 8px 0 var(--ink);border:3px solid var(--ink);max-width:460px}
+.auth-main .card.lg{max-width:580px}
+.auth-logo{display:flex;justify-content:center;margin-bottom:1.15rem}
+.auth-logo .brand{flex-direction:row;gap:.65rem;font-size:1.45rem}
+.auth-logo .logo{width:44px;height:44px;border-radius:12px}
 
 /* Social sign-in */
 .social{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
@@ -153,7 +155,7 @@ hr{border:0;border-top:1px solid var(--line);margin:.4rem 0}
 @media(max-width:900px){
   .auth-wrap{grid-template-columns:1fr}
   .auth-side{display:none}
-  .auth-main{padding:1.5rem 1rem 2.5rem;align-items:flex-start}
+  .auth-main{padding:1.75rem 1rem 2.5rem;align-items:center}
 }
 @media(max-width:600px){
   .row,.roles,.grid{grid-template-columns:1fr}

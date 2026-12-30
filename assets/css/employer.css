@@ -141,9 +141,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .btn-ok{background:var(--ok);color:#fff}.btn-ok:hover{background:#047857}
 
 /* Profile */
-.pcover{height:140px;border-radius:0 0 24px 24px;margin:0 -1.25rem;background:var(--grad)}
-.phead{text-align:center;margin-top:-52px}
-.pavatar{width:104px;height:104px;border-radius:50%;border:4px solid var(--bg);background:#fff center/cover;margin:0 auto;box-shadow:var(--shadow)}
+.pcover{height:140px;border-radius:22px;border:3px solid var(--ink);box-shadow:var(--shadow);margin:0 0 1rem;background:var(--grad)}
+.phead{text-align:center;margin-top:-64px}
+.pavatar{width:104px;height:104px;border-radius:50%;border:3px solid var(--ink);background:#fff center/cover;margin:0 auto;box-shadow:0 4px 0 var(--ink)}
 .phead h1{font-size:1.35rem;color:var(--ink);margin-top:.7rem;letter-spacing:-.02em}
 .phead p{color:var(--muted);font-size:.9rem}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1.25rem 0}
@@ -285,10 +285,10 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .bento-link{display:flex;align-items:center;justify-content:space-between;padding:.7rem .85rem;border-radius:12px;background:#f1f5f9;border:2px solid #1e293b;color:var(--ink);font-size:.86rem;font-weight:800;text-decoration:none!important;transition:transform .08s,background .15s}
 .bento-link:hover{background:#a7f3d0;color:#1e293b;transform:translateX(2px)}
 input.invalid,select.invalid,textarea.invalid{border-color:var(--err)}
-.savebar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:620px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 2fr;gap:.7rem;z-index:30}
-@media(min-width:768px){.savebar{max-width:760px}}
-@media(min-width:1024px){.savebar{max-width:980px}}
-@media(min-width:1366px){.savebar{max-width:1200px}}
+.savebar{position:fixed;bottom:68px;left:0;right:0;width:100%;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:2.5px solid var(--ink);padding:.8rem 1.25rem;display:grid;grid-template-columns:1fr 2fr;gap:.7rem;z-index:25}
+@media(min-width:900px){
+  .savebar{bottom:0;left:252px;right:0;width:auto;padding:.9rem 2.5rem;z-index:30}
+}
 
 .cvrow{display:flex;align-items:center;gap:.8rem}.cvrow b{display:block;color:var(--ink);font-size:.92rem;word-break:break-all}.cvrow small{color:var(--muted);font-size:.8rem}
 .nocv{color:var(--muted);font-size:.9rem}
@@ -346,20 +346,25 @@ input.invalid,select.invalid,textarea.invalid{border-color:var(--err)}
 .jdesc{font-size:.86rem;color:var(--text);margin-top:.8rem;line-height:1.5}
 
 /* ==========================================================================
-   Standardized Form Width & Proportions across All Onboarding & Profile Pages
+   Pop-Card Consistency & Responsive Desktop Proportions
    ========================================================================== */
-.card.xl, .card, .ecard, .post-form-card, .auth-card {
+.jcard, .ecard, .post-form-card, .nlist, .rows, .icard, .cand, .bell-row, .stat {
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+}
+.ecard, .post-form-card {
   background: var(--card);
-  border: 1px solid var(--line);
   border-radius: 20px;
-  box-shadow: var(--shadow);
-  padding: 2rem 2.25rem;
+  padding: 1.5rem;
   width: 100%;
-  max-width: 1220px;
-  margin: 0 auto;
 }
 .wrap {
-  max-width: 1260px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 3rem 1.5rem;
+  padding: 2.5rem 1.5rem;
+}
+@media(max-width:640px){
+  .ecard, .post-form-card { padding: 1.15rem; }
+  .phead h1 { font-size: 1.25rem; }
+  .stats { gap: .5rem; }
 }
