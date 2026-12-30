@@ -66,7 +66,7 @@ flowchart LR
 ### Job Seeker Workspace
 - **Job Discovery Deck:** Swipe right (**Interested**) or left (**Skip**) on tailored job cards.
 - **Apply & Invitations:** Accept or decline employer invitations, track applied roles, and bookmark jobs under **Saved Roles**.
-- **Profile & CV:** Step-by-step onboarding with map pin picker, square avatar cropper, up to 5 work tickets/licences, and PDF CV upload.
+- **Profile & CV:** Responsive onboarding (**complete 2-column form on desktop**, step-by-step wizard on mobile), interactive **Leaflet map pin** with OpenStreetMap Nominatim auto-fill (*City, State* & *Nationality*), **live typeable Nationality dropdown** with 49 nationalities & country/alias lookup (`uk` → `British`, `usa` → `American`), **16 kawaii Pop-Card preset avatars** (`p1.svg`–`p16.svg`) + square avatar cropper, up to 5 **Work Licences / Certificates (Tickets)**, and PDF CV upload.
 
 ### Platform & Admin
 - **Single-Account Role Switching:** Toggle between Employer and Job Seeker workspaces without logging out.
@@ -89,7 +89,7 @@ HireSwipe/
 ├── assets/
 │   ├── css/                # Playful Pop-Card stylesheets (style.css, employer.css, home.css)
 │   ├── js/                 # Progressive swipe, wizard, map & settings scripts
-│   └── img/                # SVG avatars, company icons & notification badges
+│   └── img/                # 16 kawaii Pop-Card avatars (p1–p16), company icons & badges
 ├── config/                 # PDO MySQL connection & environment configuration
 ├── database/               # SQL schema & fictional seed dataset (hireswipe.sql)
 ├── docs/
