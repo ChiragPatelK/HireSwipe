@@ -66,7 +66,7 @@ if ($nav_role === 'employer') {
       <div class="sb-uav"><?= e(strtoupper(substr($user_name, 0, 1) ?: 'C')) ?></div>
       <div class="sb-umeta">
         <b><?= e($user_name) ?></b>
-        <a href="switch-role.php">Switch workspace</a>
+        <form method="post" action="switch-role.php" style="margin:0"><?= tp_csrf_field() ?><button type="submit" style="border:0;background:none;padding:0;color:#ec4899;font:inherit;font-size:.76rem;font-weight:700;cursor:pointer;text-align:left">Switch workspace</button></form>
       </div>
     </div>
     <form method="post" action="logout.php" style="margin:0"><?= tp_csrf_field() ?><button type="submit" class="sb-out" style="width:100%;border:0;font:inherit;cursor:pointer">Sign Out</button></form>
