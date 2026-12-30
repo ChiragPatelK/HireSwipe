@@ -20,22 +20,21 @@
 
 ## UI Showcase
 
-| Sign In | Employer Discover |
+| Sign In (2-Column Desktop) | Create Account (2-Column Desktop) |
 | :---: | :---: |
-| ![Sign In](docs/screenshots/1_signin.png) | ![Employer Discover](docs/screenshots/2_employer_home.png) |
+| ![Sign In](docs/screenshots/1_signin.png) | ![Create Account](docs/screenshots/5_signup.png) |
 
-| Employer Job Posts | Job Seeker Discover |
+| Employer Discover | Employer Job Posts |
 | :---: | :---: |
-| ![Employer Job Posts](docs/screenshots/3_employer_jobs.png) | ![Job Seeker Discover](docs/screenshots/4_seeker_home.png) |
+| ![Employer Discover](docs/screenshots/2_employer_home.png) | ![Employer Job Posts](docs/screenshots/3_employer_jobs.png) |
 
-<details>
-<summary><strong>View Admin Dashboard Screenshot</strong></summary>
+| Employer Company Profile | Job Seeker Discover |
+| :---: | :---: |
+| ![Employer Company Profile](docs/screenshots/6_employer_profile.png) | ![Job Seeker Discover](docs/screenshots/4_seeker_home.png) |
 
-<br />
-
-![Admin Dashboard](docs/screenshots/5_admin_dashboard.png)
-
-</details>
+| Job Seeker Apply & Invitations | Admin Dashboard |
+| :---: | :---: |
+| ![Job Seeker Apply](docs/screenshots/7_seeker_jobs.png) | ![Admin Dashboard](docs/screenshots/5_admin_dashboard.png) |
 
 ---
 
